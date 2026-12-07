@@ -54,7 +54,7 @@ class CollectionTest extends TestBase
             getenv('STREAM_API_KEY'),
             getenv('STREAM_API_SECRET'),
             'v1.0',
-            getenv('STREAM_REGION') ?: 'us-east'
+            getenv('STREAM_REGION')
         );
         $this->client->timeout = 10000;
         $this->user1 = $this->client->feed('user', $this->generateGuid());
