@@ -53,9 +53,8 @@ class UsersTest extends TestBase
             getenv('STREAM_API_KEY'),
             getenv('STREAM_API_SECRET'),
             'v1.0',
-            getenv('STREAM_REGION')
+            getenv('STREAM_REGION') ?: 'us-east'
         );
-        $this->client->setLocation('qa');
         $this->client->timeout = 10000;
         $this->users = $this->client->users();
 
