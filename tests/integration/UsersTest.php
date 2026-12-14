@@ -55,7 +55,6 @@ class UsersTest extends TestBase
             'v1.0',
             getenv('STREAM_REGION')
         );
-        $this->client->setLocation('qa');
         $this->client->timeout = 10000;
         $this->users = $this->client->users();
 

@@ -55,7 +55,6 @@ class ReactionTest extends TestBase
             'v1.0',
             getenv('STREAM_REGION')
         );
-        $this->client->setLocation('qa');
         $this->client->timeout = 10000;
         $this->user1 = $this->client->feed('user', $this->generateGuid());
         $this->user2 = $this->client->feed('user', $this->generateGuid());
