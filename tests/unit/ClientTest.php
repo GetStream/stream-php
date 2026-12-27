@@ -3,6 +3,7 @@
 namespace GetStream\Unit;
 
 use GetStream\Stream\Client;
+use GetStream\Stream\StreamFeedException;
 use PHPUnit\Framework\TestCase;
 
 class ClientTest extends TestCase
@@ -43,6 +44,36 @@ class ClientTest extends TestCase
         $this->assertEquals('_uLo-YmjaGyY3u6NJTXw_fHdFBM', $digested);
         $digested2 = $client->signer->signature('feed:2');
         $this->assertNotEquals($digested2, $digested);
+    }
+
+    /**
+     * @dataProvider missingUserIds
+     */
+    public function testUserTokenRequiresUserId($userId)
+    {
+        $client = new Client('key', str_repeat('s', 32));
+        $this->expectException(StreamFeedException::class);
+        $client->createUserToken($userId);
+    }
+
+    public static function missingUserIds()
+    {
+        return [[null], ['']];
+    }
+
+    /**
+     * @dataProvider userIdClaimNames
+     */
+    public function testUserTokenRejectsSecondUserId($name)
+    {
+        $client = new Client('key', str_repeat('s', 32));
+        $this->expectException(StreamFeedException::class);
+        $client->createUserToken('user', [$name => 'other']);
+    }
+
+    public static function userIdClaimNames()
+    {
+        return [['user_id'], ['User_ID']];
     }
 
     public function testClientFeed()
