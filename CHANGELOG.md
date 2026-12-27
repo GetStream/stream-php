@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [8.0.2](https://github.com/GetStream/stream-php/compare/v8.0.1...v8.0.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* refuse an empty user id when creating a user token ([#135](https://github.com/GetStream/stream-php/issues/135)) ([178a6d5](https://github.com/GetStream/stream-php/commit/178a6d576050d67cbdc1d6185f940cf590109738))
+
 ### [8.0.1](https://github.com/GetStream/stream-php/compare/v8.0.0...v8.0.1) (2026-12-02)
 
 
